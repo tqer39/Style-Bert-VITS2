@@ -1,5 +1,6 @@
 import re
 
+import nltk
 from g2p_en import G2p
 
 from style_bert_vits2.constants import Languages
@@ -82,6 +83,19 @@ ARPA = {
     "L",
     "SH",
 }
+
+
+def __ensure_nltk_tagger() -> None:
+    # nltk 3.9 以降の pos_tag は averaged_perceptron_tagger_eng を読むが、g2p_en は旧
+    # averaged_perceptron_tagger の有無しか確かめない。旧データだけが残る環境で辞書外の語が
+    # LookupError にならないよう、新しいデータを用意しておく。
+    try:
+        nltk.data.find("taggers/averaged_perceptron_tagger_eng/")
+    except LookupError:
+        nltk.download("averaged_perceptron_tagger_eng")
+
+
+__ensure_nltk_tagger()
 _g2p = G2p()
 eng_dict = get_dict()
 
