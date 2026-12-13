@@ -25,9 +25,10 @@ mkdir -p /storage/sbv2
 cd /storage/sbv2
 git clone https://github.com/litagin02/Style-Bert-VITS2.git
 ```
-環境構築（デフォルトはPyTorch 1.x系、Python 3.9の模様）
+環境構築（デフォルトはPyTorch 1.x系、Python 3.9の模様。Python 3.10以上が必要なので、3.10以上の環境を用意してから以下を実行してください）
 ```bash
 cd /storage/sbv2/Style-Bert-VITS2
+python --version  # 3.10 以上であること
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118 && pip install -r requirements.txt
 ```
 事前学習済みモデル等のダウンロード、またパスを`/notebooks/`以下のものに設定
