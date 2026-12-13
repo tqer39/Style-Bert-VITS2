@@ -17,7 +17,8 @@ onnxruntime
 onnxruntime-directml; sys_platform == 'win32'
 onnxruntime-gpu; sys_platform != 'darwin'
 onnxsim-prebuilt
-protobuf==4.25
+# 6.33.4 以下は脆弱性の影響範囲。tensorboard 2.22 の pb2 は 6.33.6 で生成されており、それより古い runtime では読み込めない
+protobuf>=6.33.6
 psutil
 punctuators
 pyannote.audio>=3.1.0
